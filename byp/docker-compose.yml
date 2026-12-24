@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # ── DATABASE ──────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: byp_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-senha123}
+      POSTGRES_DB: build_your_pc
+      TZ: UTC
+    ports:
+      - "5432:5432"
+    volumes:
+      # Persistir dados do banco
+      - postgres_data:/var/lib/postgresql/data
+      # Script de inicialização (opcional)
+      # - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - byp_network
+
+  # ── API ───────────────────────────────────────────────────────────
+  api:
+    build:
+      context: ./build-your-pc-backend
+      dockerfile: Dockerfile
+    container_name: byp_api
+    environment:
+      # Database
+      DATABASE_URL: postgresql+psycopg2://postgres:${DB_PASSWORD:-senha123}@postgres:5432/build_your_pc
+      
+      # JWT
+      JWT_SECRET: ${JWT_SECRET:-sua-chave-super-secreta-mudar-em-producao}
+      JWT_EXPIRA_MINUTOS: ${JWT_EXPIRA_MINUTOS:-1440}
+      
+      # CORS
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5500,http://localhost:8000}
+      
+      # Ambiente
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DEBUG: ${DEBUG:-True}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    
+    ports:
+      - "8000:8000"
+    
+    depends_on:
+      postgres:
+        condition: service_healthy
+    
+    volumes:
+      # Volume do código (para desenvolvimento com hot-reload)
+      - ./build-your-pc-backend/files:/app/files
+    
+    networks:
+      - byp_network
+    
+    # Reiniciar automaticamente se falhar
+    restart: unless-stopped
+
+  # ── NGINX (OPCIONAL) ──────────────────────────────────────────────
+  # Descomente para usar Nginx como reverse proxy
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: byp_nginx
+  #   ports:
+  #     - "80:80"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #   depends_on:
+  #     - api
+  #   networks:
+  #     - byp_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  byp_network:
+    driver: bridge

@@ -1,0 +1,37 @@
+Python 3.14.7
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pip install --upgrade pip
+ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'
+Requirement already satisfied: flake8 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (7.5.0)
+Requirement already satisfied: black in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (26.10.1)
+Requirement already satisfied: isort in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (9.0.2)
+Requirement already satisfied: pylint in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (4.1.4)
+Requirement already satisfied: bandit in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (1.9.4)
+Requirement already satisfied: pytest in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (9.1.1)
+Requirement already satisfied: pytest-cov in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (7.1.0)
+Requirement already satisfied: mccabe<0.8.0,>=0.7.0 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from flake8) (0.7.0)
+Requirement already satisfied: pycodestyle<2.16.0,>=2.15.0 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from flake8) (2.15.0)
+Requirement already satisfied: pyflakes<4.2.0,>=4.1.0 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from flake8) (4.1.0)
+Requirement already satisfied: click>=8.0.0 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from black) (8.5.0)
+Requirement already satisfied: mypy-extensions>=0.4.3 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from black) (1.2.0)
+Requirement already satisfied: packaging>=22.0 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from black) (26.3)
+Requirement already satisfied: pathspec>=1.0.0 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from black) (1.1.1)
+Requirement already satisfied: platformdirs>=2 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from black) (4.14.8)
+Requirement already satisfied: pytokens~=0.4.0 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from black) (0.4.1)
+Requirement already satisfied: astroid<=4.4,>=4.3.4 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from pylint) (4.3.4)
+Requirement already satisfied: colorama>=0.4.5 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from pylint) (0.4.6)
+Requirement already satisfied: dill>=0.3.6 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from pylint) (0.4.1)
+Requirement already satisfied: tomlkit>=0.10.1 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from pylint) (0.15.2)
+Requirement already satisfied: PyYAML>=5.3.1 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from bandit) (6.0.3)
+Requirement already satisfied: stevedore>=1.20.0 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from bandit) (5.10.0)
+Requirement already satisfied: rich in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from bandit) (15.0.0)
+Requirement already satisfied: iniconfig>=1.0.1 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from pytest) (2.3.1)
+Requirement already satisfied: pluggy<2,>=1.5 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from pytest) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from pytest) (2.21.0)
+Requirement already satisfied: coverage>=7.10.6 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from coverage[toml]>=7.10.6->pytest-cov) (7.16.2)
+Requirement already satisfied: markdown-it-py>=2.2.0 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from rich->bandit) (4.3.0)
+Requirement already satisfied: mdurl~=0.1 in C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages (from markdown-it-py>=2.2.0->rich->bandit) (0.1.2)
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pip install --upgrade pip

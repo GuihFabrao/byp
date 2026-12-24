@@ -1,0 +1,551 @@
+/* ── RESET BÁSICO ────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── ANIMAÇÃO DE ENTRADA ────────────────────────────────── */
+.register-card {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUp 0.35s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── 1️⃣ PÁGINA INTEIRA ───────────────────────────────────── */
+.page {
+  position: relative;
+  min-height: 100vh;
+  background: url("../img/placadevideo.png") no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow-y: auto; /* Garante rolagem em telas minúsculas */
+  padding: 20px 0;
+}
+
+/* ── 2️⃣ OVERLAY ESCURO POR CIMA DA IMAGEM ───────────────── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.434);
+}
+
+/* ── 3️⃣ CARD DE REGISTRO COMPACTADO (Foco em UX/Altura) ── */
+.register-card {
+  position: relative;
+  width: 390px;
+  padding: 25px 30px; /* Reduzido de 50px para 25px: economiza 50px de altura */
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  background: rgba(25, 9, 51, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgb(255, 255, 255);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  z-index: 1;
+}
+
+/* ── 4️⃣ HEADER (Otimização de Espaço) ───────────────────── */
+.register-header {
+  margin-bottom: 20px; /* Reduzido de 40px para 20px */
+  text-align: center;
+}
+
+.register-header .logo {
+  font-size: 34px; /* Reduzido de 48px para 34px */
+  letter-spacing: 3px;
+  margin-bottom: 2px;
+  font-family: 'Orbitron', sans-serif;
+  color: #fff;
+}
+
+.register-header .subtitle {
+  font-size: 15px; /* Reduzido de 20px para 15px */
+  font-weight: 300;
+  letter-spacing: 1px;
+  font-family: 'Orbitron', sans-serif;
+  color: #9fbcd3;
+}
+
+/* ── 5️⃣ FORMULÁRIO E CAMPOS ──────────────────────────────── */
+.cadastro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0px; /* Controle fino por margins internas */
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 4px; /* Reduzido de 6px para 4px */
+  margin-bottom: 10px; /* Reduzido de 14px para 10px: economiza muito espaço */
+}
+
+.field label {
+  font-size: 12px; /* Reduzido de 14px para 12px */
+  color: #9fbcd3;
+}
+
+/* Inputs Slim */
+.field input {
+  width: 100%;
+  padding: 10px 14px; /* Reduzido de 14px para 10px de altura */
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.field input:focus {
+  border-color: #00ffae;
+}
+
+#username { text-transform: capitalize; }
+#email { text-transform: none; }
+
+/* Wrapper do Olho (Senha) */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  padding-right: 40px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #888;
+}
+
+/* ── 6️⃣ BOTÃO PRINCIPAL ──────────────────────────────────── */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px; /* Combinando com o design dos inputs */
+  border: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  background: #00ffae;
+  color: #000;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+.btn:hover {
+  background: #00d494;
+  transform: scale(1.01);
+  box-shadow: 0 0 15px rgba(0, 255, 174, 0.3);
+}
+
+/* Texto de alternância para o Login */
+.register-text {
+  font-size: 13px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  color: #aaa;
+  text-align: center;
+}
+
+.loginfinal {
+  color: #00ffae;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.loginfinal:hover {
+  text-decoration: underline;
+}
+
+/* ── 7️⃣ BOTÕES DE LOGIN SOCIAL (GOOGLE & GITHUB) ────────── */
+.sso-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sso-divider::before,
+.sso-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sso-divider:not(:empty)::before { margin-right: .5em; }
+.sso-divider:not(:empty)::after { margin-left: .5em; }
+
+.sso-buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-sso {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-google:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.btn-github:hover {
+  background: #24292e;
+  border-color: #00ffae;
+  color: #00ffae;
+}
+
+/* Link Voltar */
+.back-link {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: #666;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #ff4d4d;
+}
+
+.required {
+  color: #ff4d4d;
+  margin-left: 4px;
+}
+
+/* ── 8️⃣ VALIDAÇÃO DE SENHA FORTE (LIVE STATUS) ────────────── */
+.requisitos-senha {
+  margin-top: 6px;
+  font-size: 11px; /* Fonte menor economiza espaço de bloco */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.requisitos-senha p {
+  color: #ff4d4d;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+  margin: 0;
+}
+
+.requisitos-senha p.valido {
+  color: #00ffae;
+}
+
+/* ── 9️⃣ WIDGET DE ACESSIBILIDADE FLUTUANTE ───────────────── */
+.a11y-widget {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 999999;
+}
+
+.a11y-btn-flutuante {
+  background: #00ffae;
+  color: #0b0c10;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 255, 174, 0.4);
+  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a11y-btn-flutuante:hover { transform: scale(1.08); }
+
+.a11y-menu {
+  position: absolute;
+  bottom: 55px;
+  left: 0;
+  background: #11141e;
+  border: 1px solid #202736;
+  border-radius: 6px;
+  width: 220px;
+  padding: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a11y-menu.aberto { display: flex; }
+
+.a11y-header {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffae;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #202736;
+  padding-bottom: 6px;
+}
+
+.a11y-menu button {
+  background: #181d2a;
+  border: 1px solid #2d374d;
+  color: #c5c6c7;
+  padding: 10px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.a11y-menu button:hover {
+  border-color: #00ffae;
+  color: #fff;
+  background: #1e2535;
+}
+
+/* ── 🔟 CLASSES INTERNAS DE MODIFICAÇÃO (BODY) ───────────── */
+body.fonte-aumentar p, body.fonte-aumentar span, body.fonte-aumentar button, body.fonte-aumentar td, body.fonte-aumentar label {
+  font-size: 115% !important;
+}
+body.fonte-aumentar h1 { font-size: 130% !important; }
+body.fonte-aumentar h2 { font-size: 125% !important; }
+
+body.fonte-diminuir p, body.fonte-diminuir span, body.fonte-diminuir button, body.fonte-diminuir td, body.fonte-diminuir label {
+  font-size: 90% !important;
+}
+
+body.fonte-dislexia * {
+  font-family: Arial, sans-serif !important;
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.12em !important;
+  line-height: 1.7 !important;
+}
+
+body.alto-contraste {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+body.alto-contraste .register-card {
+  background: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+body.alto-contraste * { color: #ffffff !important; }
+body.alto-contraste button, body.alto-contraste .btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* ── TRANSIÇÃO SUAVE ENTRE PÁGINAS (PREMIUM) ────────────── */
+body {
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out !important;
+}
+
+/* Classe ativada quando a página termina de carregar */
+body.pagina-carregada {
+  opacity: 1;
+}
+
+/* Classe ativada no momento exato em que o usuário clica para sair */
+body.pagina-saindo {
+  opacity: 0 !important;
+}
+
+/* Container que cobre a tela toda (Fundo escurecido) */
+.modal-alerta-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Quando o modal estiver ativo */
+.modal-alerta-wrapper.ativo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Caixa do Modal */
+.modal-alerta-box {
+    background: #0f061f;
+    border: 2px solid #ff4d4d; /* Cor vermelha para aviso/erro */
+    box-shadow: 0 0 30px rgba(255, 77, 77, 0.25);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 450px;
+    padding: 25px;
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-alerta-wrapper.ativo .modal-alerta-box {
+    transform: scale(1);
+}
+
+/* Cabeçalho do Alerta */
+.modal-alerta-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Orbitron', sans-serif;
+    color: #ff4d4d;
+    font-size: 16px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Corpo do Texto */
+.modal-alerta-corpo {
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Botão OK Customizado */
+.modal-alerta-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-modal-ok {
+    background: transparent;
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d;
+    font-family: 'Orbitron', sans-serif;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-modal-ok:hover {
+    background: #ff4d4d;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
+}
+
+/* Coloque isso logo no início do CSS da página */
+html {
+  background-color: #0b0c10 !important; /* Força o fundo a nascer escuro */
+}
+
+/* Coloque isso no final do CSS da página (Substituindo o "body { opacity: 0 }" antigo) */
+body { 
+  background-color: #0b0c10; 
+  color: #c5c6c7; 
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+body.pagina-saindo {
+  opacity: 0 !important;
+}
+
+/* Estilo do Preloader */
+.page-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #0b0c10;
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.page-transition.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-byp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-loader {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  color: #00ffae;
+  letter-spacing: 4px;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(0, 255, 174, 0.5);
+  animation: pulsar 1.2s infinite ease-in-out;
+}
+
+@keyframes pulsar {
+  0%, 100% { opacity: 0.5; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+}

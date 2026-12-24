@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BYP — Painel Administrativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../css/admin.css"/>
+
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-esq">
+      <a href="montagem.html" class="btn-voltar"><i class="fa-solid fa-arrow-left"></i></a>
+      <div class="header-titulo">
+        <h1>PAINEL ADMINISTRATIVO</h1>
+        <p>Gerencie componentes, peças e usuários</p>
+      </div>
+    </div>
+    <button class="btn-adicionar" id="btn-adicionar-componente" onclick="abrirModalAdicionar()">
+      <i class="fa-solid fa-plus"></i> Adicionar Componente
+    </button>
+  </header>
+
+  <div class="toolbar" id="component-toolbar">
+    <div class="busca-wrapper">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="input-busca" placeholder="Buscar componentes..." oninput="filtrar()"/>
+    </div>
+    <select class="filtro-select" id="filtro-categoria" onchange="filtrar()">
+      <option value="">Todas as categorias</option>
+      <option value="processador">Processador</option>
+      <option value="placa-video">Placa de Vídeo</option>
+      <option value="memoria">Memória</option>
+      <option value="placa-mae">Placa-Mãe</option>
+      <option value="armazenamento">Armazenamento</option>
+      <option value="fonte">Fonte</option>
+      <option value="gabinete">Gabinete</option>
+      <option value="cooler">Cooler</option>
+    </select>
+    <span id="componentes-status" role="status" aria-live="polite"></span>
+  </div>
+
+  <div class="abas">
+    <button class="aba ativa" onclick="trocarAba('lista', this)">Lista de Componentes</button>
+    <button class="aba" onclick="trocarAba('categoria', this)">Por Categoria</button>
+    <button class="aba" id="aba-usuarios-botao" onclick="trocarAba('usuarios', this)">Gerenciar Usuários</button>
+  </div>
+
+  <div class="conteudo">
+    <p class="admin-acesso-aviso" id="admin-acesso-aviso" role="status" hidden></p>
+
+    <div class="aba-conteudo ativa" id="aba-lista">
+      <div class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>COMPONENTE</th>
+              <th>CATEGORIA</th>
+              <th>ESPECIFICAÇÕES</th>
+              <th>PREÇO</th>
+              <th>AÇÕES</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-corpo"></tbody>
+        </table>
+        <div class="rodape-tabela" id="rodape-tabela"></div>
+      </div>
+    </div>
+
+    <div class="aba-conteudo" id="aba-categoria">
+      <div class="grid-categorias" id="grid-categorias"></div>
+    </div>
+
+    <div class="aba-conteudo" id="aba-usuarios">
+      <div class="usuarios-toolbar">
+        <input type="search" id="busca-usuarios" placeholder="Buscar por nome ou e-mail..." aria-label="Buscar usuários"/>
+        <span id="usuarios-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="usuarios-grid" id="usuarios-grid"></div>
+    </div>
+
+  </div>
+
+  <div class="modal-overlay" id="modal-form">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-titulo" id="modal-form-titulo">ADICIONAR COMPONENTE</span>
+        <button class="modal-fechar" onclick="fecharModal('modal-form')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="form-id"/>
+        
+        <div class="form-grupo">
+          <label>Nome do componente</label>
+          <input type="text" id="form-nome" placeholder="Ex: Intel Core i9-13900K"/>
+        </div>
+        
+        <div class="form-linha">
+          <div class="form-grupo">
+            <label>Categoria</label>
+            <select id="form-categoria">
+              <option value="processador">Processador</option>
+              <option value="placa-video">Placa de Vídeo</option>
+              <option value="memoria">Memória</option>
+              <option value="placa-mae">Placa-Mãe</option>
+              <option value="armazenamento">Armazenamento</option>
+              <option value="fonte">Fonte</option>
+              <option value="gabinete">Gabinete</option>
+              <option value="cooler">Cooler</option>
+            </select>
+          </div>
+          <div class="form-grupo">
+            <label>Preço (R$)</label>
+            <input type="number" id="form-preco" placeholder="0" min="0"/>
+          </div>
+        </div>
+
+        <div class="form-linha">
+          <div class="form-grupo">
+            <label>Marca</label>
+            <input type="text" id="form-marca" placeholder="Ex: Intel, AMD, ASUS, Corsair"/>
+          </div>
+          <div class="form-grupo">
+            <label>Série (Opcional)</label>
+            <input type="text" id="form-serie" placeholder="Ex: i9, Ryzen 5, DDR5"/>
+          </div>
+        </div>
+
+        <div class="form-grupo">
+          <label>Caminho da Imagem (Opcional)</label>
+          <input type="text" id="form-imagem" placeholder="Ex: ../img/i5.png"/>
+        </div>
+        <div class="form-grupo">
+          <label>Especificações</label>
+          <textarea id="form-specs" placeholder="Ex: 24 cores, 32 threads, 5.8GHz"></textarea>
+        </div>
+        <h3 class="compatibilidade-form-titulo">Dados para compatibilidade (opcionais)</h3>
+        <div class="form-linha">
+          <div class="form-grupo">
+            <label>Soquete</label>
+            <input type="text" id="form-soquete" placeholder="Ex: AM5, LGA1700"/>
+          </div>
+          <div class="form-grupo">
+            <label>Tipo de memória</label>
+            <input type="text" id="form-tipo-memoria" placeholder="Ex: DDR4, DDR5"/>
+          </div>
+        </div>
+        <div class="form-linha">
+          <div class="form-grupo">
+            <label>Formato da placa-mãe</label>
+            <input type="text" id="form-formato" placeholder="Ex: ATX, MICRO-ATX"/>
+          </div>
+          <div class="form-grupo">
+            <label>Formatos do gabinete</label>
+            <input type="text" id="form-formatos-suportados" placeholder="Separados por vírgula"/>
+          </div>
+        </div>
+        <div class="form-linha">
+          <div class="form-grupo">
+            <label>Comprimento da placa de vídeo (mm)</label>
+            <input type="number" id="form-comprimento-mm" min="1" step="1"/>
+          </div>
+          <div class="form-grupo">
+            <label>Limite da placa de vídeo no gabinete (mm)</label>
+            <input type="number" id="form-comprimento-gpu-max-mm" min="1" step="1"/>
+          </div>
+        </div>
+        <div class="form-linha">
+          <div class="form-grupo">
+            <label>Consumo do processador/placa de vídeo (W)</label>
+            <input type="number" id="form-consumo-w" min="1" step="1"/>
+          </div>
+          <div class="form-grupo">
+            <label>Potência da fonte (W)</label>
+            <input type="number" id="form-potencia-w" min="1" step="1"/>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn-cancelar" onclick="fecharModal('modal-form')">Cancelar</button>
+        <button class="btn-confirmar" onclick="salvarComponente()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-excluir">
+    <div class="modal modal-excluir">
+      <div class="modal-body">
+        <div class="excluir-icone"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="excluir-titulo">Remover componente?</div>
+        <div class="excluir-desc" id="excluir-desc">Esta ação não pode ser desfeita.</div>
+      </div>
+      <div class="modal-footer" style="justify-content:center; gap:12px;">
+        <button class="btn-cancelar" onclick="fecharModal('modal-excluir')">Cancelar</button>
+        <button class="btn-excluir-confirmar" onclick="confirmarExclusao()">
+          <i class="fa-solid fa-trash"></i> Remover
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/acessibilidade.js"></script>
+  <script src="../js/api-config.js"></script>
+  <script src="../js/api.js?v=20261130-1"></script>
+  <script>
+    // ── DADOS ──────────────────────────────────────────────────
+
+    var componentes = [];
+
+    var usuarios = [];
+    var usuarioAtual = null;
+    var apiSemListaAdmin = false;
+
+    var idExcluindo = null;
+
+    var LABELS = {
+      'processador':   'PROCESSADOR',
+      'placa-video':   'PLACA DE VÍDEO',
+      'memoria':       'MEMÓRIA',
+      'placa-mae':     'PLACA-MÃE',
+      'armazenamento': 'ARMAZENAMENTO',
+      'fonte':         'FONTE',
+      'gabinete':      'GABINETE',
+      'cooler':        'COOLER',
+    };
+
+    function escaparHTML(valor) {
+      return String(valor == null ? '' : valor).replace(/[&<>"']/g, function(caractere) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        }[caractere];
+      });
+    }
+
+    // ── RENDERIZAR TABELA ───────────────────────────────────────
+    function renderTabela() {
+      var busca  = document.getElementById('input-busca').value.toLowerCase();
+      var cat    = document.getElementById('filtro-categoria').value;
+      var filtrados = componentes.filter(function(c) {
+        var matchBusca = c.nome.toLowerCase().indexOf(busca) >= 0 ||
+                         (c.specs || '').toLowerCase().indexOf(busca) >= 0;
+        var matchCat   = cat === '' || c.categoria === cat;
+        return matchBusca && matchCat;
+      });
+
+      var corpo = document.getElementById('tabela-corpo');
+      var rodape = document.getElementById('rodape-tabela');
+
+      if (filtrados.length === 0) {
+        corpo.innerHTML = '<tr><td colspan="5"><div class="vazio"><i class="fa-solid fa-box-open"></i><p>Nenhum componente encontrado na API ' +
+          escaparHTML(api.baseURL) + '.</p></div></td></tr>';
+        rodape.textContent = 'API: ' + api.baseURL;
+        return;
+      }
+
+      corpo.innerHTML = filtrados.map(function(c) {
+        return '<tr>' +
+          '<td class="td-nome">' + escaparHTML(c.nome) +
+            (c.ativo ? '' : ' <span class="badge-componente-inativo">INATIVO</span>') + '</td>' +
+          '<td><span class="badge-categoria">' + escaparHTML(LABELS[c.categoria] || c.categoria) + '</span></td>' +
+          '<td class="td-specs">' + escaparHTML(c.specs) + '</td>' +
+          '<td class="td-preco">R$ ' + c.preco.toLocaleString('pt-BR') + '</td>' +
+          '<td><div class="acoes">' +
+            '<button class="btn-acao btn-editar" onclick="abrirModalEditar(' + c.id + ')" title="Editar"><i class="fa-regular fa-pen-to-square"></i></button>' +
+            (c.ativo
+              ? '<button class="btn-acao btn-excluir" onclick="abrirModalExcluir(' + c.id + ')" title="Desativar"><i class="fa-regular fa-trash-can"></i></button>'
+              : '<button class="btn-acao btn-reativar" onclick="alterarStatusComponente(' + c.id + ', true)" title="Reativar"><i class="fa-solid fa-rotate-left"></i></button>') +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+
+      var ativos = componentes.filter(function(c) { return c.ativo; }).length;
+      rodape.textContent = 'Exibindo ' + filtrados.length + ' de ' + componentes.length +
+        ' componente(s) (' + ativos + ' ativos, ' + (componentes.length - ativos) +
+        ' inativos) · API: ' + api.baseURL;
+    }
+
+    // ── RENDERIZAR GRID POR CATEGORIA ───────────────────────────
+    function renderCategorias() {
+      var grid = document.getElementById('grid-categorias');
+      var cats = Object.keys(LABELS);
+      grid.innerHTML = cats.map(function(cat) {
+        var itens = componentes.filter(function(c){ return c.categoria === cat; });
+        if (itens.length === 0) return '';
+        return '<div class="card-categoria">' +
+          '<div class="card-cat-header">' +
+            '<span class="card-cat-titulo">' + LABELS[cat] + '</span>' +
+            '<span class="card-cat-count">' + itens.length + ' itens</span>' +
+          '</div>' +
+          itens.map(function(c) {
+            return '<div class="card-cat-item">' +
+                '<span>' + escaparHTML(c.nome) + (c.ativo ? '' : ' (INATIVO)') + '</span>' +
+              '<span class="card-cat-item-preco">R$ ' + c.preco.toLocaleString('pt-BR') + '</span>' +
+            '</div>';
+          }).join('') +
+        '</div>';
+      }).join('');
+    }
+
+    // ── RENDERIZAR USUÁRIOS ─────────────────────────────────────
+    function renderUsuarios() {
+      var grid = document.getElementById('usuarios-grid');
+      var busca = document.getElementById('busca-usuarios').value.trim().toLocaleLowerCase();
+      var filtrados = usuarios.filter(function(u) {
+        return (u.nome + ' ' + u.email).toLocaleLowerCase().includes(busca);
+      });
+
+      grid.replaceChildren();
+      if (filtrados.length === 0) {
+        grid.textContent = busca ? 'Nenhum usuário encontrado.' : 'Nenhum usuário cadastrado.';
+        return;
+      }
+
+      filtrados.forEach(function(u) {
+        var card = document.createElement('article');
+        card.className = 'card-usuario';
+
+        var avatar = document.createElement('div');
+        avatar.className = 'avatar-usuario';
+        avatar.textContent = (u.nome || '?').charAt(0).toLocaleUpperCase();
+
+        var info = document.createElement('div');
+        info.className = 'usuario-info';
+        var nome = document.createElement('div');
+        nome.className = 'usuario-nome';
+        nome.textContent = u.nome;
+        var email = document.createElement('div');
+        email.className = 'usuario-email';
+        email.textContent = u.email;
+        info.append(nome, email);
+
+        var detalhes = document.createElement('div');
+        detalhes.className = 'usuario-detalhes';
+        var role = document.createElement('span');
+        role.className = 'badge-role badge-' + (u.is_admin ? 'admin' : 'user');
+        role.textContent = u.is_admin ? 'ADMIN' : 'USUÁRIO';
+        var estado = document.createElement('span');
+        estado.className = 'badge-status ' + (u.ativo ? 'status-ativo' : 'status-inativo');
+        estado.textContent = u.ativo ? 'ATIVO' : 'INATIVO';
+        detalhes.append(role, estado);
+
+        var acoes = document.createElement('div');
+        acoes.className = 'usuario-acoes';
+        if (u.id === usuarioAtual.id) {
+          var proprioUsuario = document.createElement('span');
+          proprioUsuario.className = 'usuario-proprio';
+          proprioUsuario.textContent = 'Sua conta';
+          acoes.append(proprioUsuario);
+        } else {
+          var botaoStatus = document.createElement('button');
+          botaoStatus.type = 'button';
+          botaoStatus.className = 'btn-gerenciar';
+          botaoStatus.textContent = u.ativo ? 'Desativar' : 'Ativar';
+          botaoStatus.addEventListener('click', function() {
+            alterarUsuario(u.id, { ativo: !u.ativo });
+          });
+
+          var botaoAdmin = document.createElement('button');
+          botaoAdmin.type = 'button';
+          botaoAdmin.className = 'btn-gerenciar';
+          botaoAdmin.textContent = u.is_admin ? 'Remover admin' : 'Tornar admin';
+          botaoAdmin.addEventListener('click', function() {
+            alterarUsuario(u.id, { is_admin: !u.is_admin });
+          });
+          acoes.append(botaoStatus, botaoAdmin);
+        }
+
+        card.append(avatar, info, detalhes, acoes);
+        grid.append(card);
+      });
+    }
+
+    async function obterComponentesPainel() {
+      if (!usuarioAtual || !usuarioAtual.is_admin) {
+        return api.listarComponentes();
+      }
+
+      if (!apiSemListaAdmin) {
+        try {
+          return await api.listarTodosComponentesAdmin();
+        } catch (error) {
+          if (error.status !== 404) throw error;
+          apiSemListaAdmin = true;
+        }
+      }
+
+      return api.listarComponentes({ apenas_ativos: false });
+    }
+
+    async function carregarDadosAdmin() {
+      document.getElementById('usuarios-grid').textContent = 'Carregando usuários...';
+      document.getElementById('tabela-corpo').innerHTML =
+        '<tr><td colspan="5"><div class="vazio">Carregando componentes...</div></td></tr>';
+
+      if (!api.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      try {
+        usuarioAtual = await api.obterUsuarioAtual();
+        await carregarComponentes();
+      } catch (error) {
+        document.getElementById('tabela-corpo').innerHTML =
+          '<tr><td colspan="5"><div class="vazio">Não foi possível carregar os componentes.</div></td></tr>';
+        mostrarToast('Não foi possível abrir o painel: ' + error.message, true);
+        return;
+      }
+
+      if (!usuarioAtual.is_admin) {
+        document.body.classList.add('somente-leitura');
+        document.getElementById('aba-usuarios-botao').hidden = true;
+        var aviso = document.getElementById('admin-acesso-aviso');
+        aviso.textContent =
+          'Você está vendo o catálogo em modo de consulta. Para gerenciar peças e usuários, sua conta precisa ter perfil de administrador.';
+        aviso.hidden = false;
+        return;
+      }
+
+      try {
+        usuarios = await api.listarUsuarios();
+        document.getElementById('usuarios-status').textContent =
+          usuarios.length + ' usuário(s)';
+        renderUsuarios();
+      } catch (error) {
+        document.getElementById('usuarios-grid').textContent =
+          'Não foi possível carregar os usuários: ' + error.message;
+        mostrarToast('Não foi possível carregar os usuários: ' + error.message, true);
+      }
+    }
+
+    async function alterarUsuario(usuarioId, alteracoes) {
+      var usuario = usuarios.find(function(u) { return u.id === usuarioId; });
+      if (!usuario) return;
+
+      var acao = alteracoes.ativo !== undefined
+        ? (alteracoes.ativo ? 'ativar' : 'desativar')
+        : (alteracoes.is_admin ? 'conceder perfil de administrador a' : 'remover perfil de administrador de');
+      if (!window.confirm('Deseja ' + acao + ' ' + usuario.nome + '?')) return;
+
+      try {
+        var atualizado = await api.atualizarUsuario(usuarioId, alteracoes);
+        usuarios = usuarios.map(function(u) {
+          return u.id === atualizado.id ? atualizado : u;
+        });
+        renderUsuarios();
+        mostrarToast('Usuário atualizado com sucesso.');
+      } catch (error) {
+        mostrarToast('Não foi possível atualizar o usuário: ' + error.message, true);
+      }
+    }
+
+    document.getElementById('busca-usuarios').addEventListener('input', renderUsuarios);
+
+    // ── FILTRAR ─────────────────────────────────────────────────
+    function filtrar() { renderTabela(); }
+
+    // ── ABAS ────────────────────────────────────────────────────
+    function trocarAba(id, btn) {
+      document.querySelectorAll('.aba').forEach(function(a){ a.classList.remove('ativa'); });
+      document.querySelectorAll('.aba-conteudo').forEach(function(a){ a.classList.remove('ativa'); });
+      btn.classList.add('ativa');
+      document.getElementById('aba-' + id).classList.add('ativa');
+      var gerenciandoUsuarios = id === 'usuarios';
+      document.getElementById('component-toolbar').hidden = gerenciandoUsuarios;
+      document.getElementById('btn-adicionar-componente').hidden = gerenciandoUsuarios;
+    }
+
+    // ── MODAL ADICIONAR ─────────────────────────────────────────
+    function abrirModalAdicionar() {
+      document.getElementById('modal-form-titulo').textContent = 'ADICIONAR COMPONENTE';
+      document.getElementById('form-id').value    = '';
+      document.getElementById('form-nome').value  = '';
+      document.getElementById('form-preco').value = '';
+      document.getElementById('form-specs').value = '';
+      document.getElementById('form-categoria').value = 'processador';
+      
+      // NOVOS CAMPOS LIMPOS:
+      document.getElementById('form-marca').value = '';
+      document.getElementById('form-serie').value = '';
+      document.getElementById('form-imagem').value = '';
+      [
+        'form-soquete', 'form-tipo-memoria', 'form-formato', 'form-formatos-suportados',
+        'form-comprimento-mm', 'form-comprimento-gpu-max-mm', 'form-consumo-w',
+        'form-potencia-w',
+      ].forEach(function(id) { document.getElementById(id).value = ''; });
+
+      document.getElementById('modal-form').classList.add('aberto');
+    }
+
+    // ── MODAL EDITAR ────────────────────────────────────────────
+    function abrirModalEditar(id) {
+      var c = componentes.find(function(x){ return x.id === id; });
+      if (!c) return;
+      document.getElementById('modal-form-titulo').textContent = 'EDITAR COMPONENTE';
+      document.getElementById('form-id').value        = c.id;
+      document.getElementById('form-nome').value      = c.nome;
+      document.getElementById('form-preco').value     = c.preco;
+      document.getElementById('form-specs').value     = c.specs;
+      document.getElementById('form-categoria').value = c.categoria;
+      
+      // PREENCHE OS NOVOS CAMPOS SE ELES EXISTIREM:
+      document.getElementById('form-marca').value     = c.marca || '';
+      document.getElementById('form-serie').value     = c.serie || '';
+      document.getElementById('form-imagem').value    = c.imagem || '';
+      document.getElementById('form-soquete').value = c.soquete || '';
+      document.getElementById('form-tipo-memoria').value = c.tipo_memoria || '';
+      document.getElementById('form-formato').value = c.formato || '';
+      document.getElementById('form-formatos-suportados').value =
+        Array.isArray(c.formatos_suportados) ? c.formatos_suportados.join(', ') : '';
+      document.getElementById('form-comprimento-mm').value = c.comprimento_mm || '';
+      document.getElementById('form-comprimento-gpu-max-mm').value = c.comprimento_gpu_max_mm || '';
+      document.getElementById('form-consumo-w').value = c.consumo_w || '';
+      document.getElementById('form-potencia-w').value = c.potencia_w || '';
+
+      document.getElementById('modal-form').classList.add('aberto');
+    }
+
+    // ── SALVAR COMPONENTE ───────────────────────────────────────
+    async function salvarComponente() {
+      var id    = document.getElementById('form-id').value;
+      var nome  = document.getElementById('form-nome').value.trim();
+      var cat   = document.getElementById('form-categoria').value;
+      var preco = parseFloat(document.getElementById('form-preco').value);
+      var specs = document.getElementById('form-specs').value.trim();
+      
+      // CAPTURA DOS NOVOS CAMPOS:
+      var marca  = document.getElementById('form-marca').value.trim();
+      var serie  = document.getElementById('form-serie').value.trim();
+      var imagem = document.getElementById('form-imagem').value.trim();
+      var formatosSuportados = document.getElementById('form-formatos-suportados').value.trim();
+
+      function lerInteiroOpcional(id) {
+        var valor = document.getElementById(id).value;
+        return valor ? Number(valor) : null;
+      }
+
+      if (!nome || !specs || isNaN(preco) || preco < 0 || !marca) {
+        mostrarToast('Preencha todos os campos corretamente (Marca é obrigatória).', true);
+        return;
+      }
+
+      var botaoSalvar = document.querySelector('#modal-form .btn-confirmar');
+      botaoSalvar.disabled = true;
+      try {
+        var dados = {
+          nome: nome,
+          categoria_id: cat,
+          preco: preco,
+          specs: specs,
+          marca: marca,
+          serie: serie || null,
+          imagem: imagem || null,
+          soquete: document.getElementById('form-soquete').value.trim() || null,
+          tipo_memoria: document.getElementById('form-tipo-memoria').value.trim() || null,
+          formato: document.getElementById('form-formato').value.trim() || null,
+          formatos_suportados: formatosSuportados || null,
+          comprimento_mm: lerInteiroOpcional('form-comprimento-mm'),
+          comprimento_gpu_max_mm: lerInteiroOpcional('form-comprimento-gpu-max-mm'),
+          consumo_w: lerInteiroOpcional('form-consumo-w'),
+          potencia_w: lerInteiroOpcional('form-potencia-w'),
+        };
+        var componenteSalvo;
+        if (id) {
+          componenteSalvo = await api.request(`/componentes/${encodeURIComponent(id)}`, {
+            method: 'PUT',
+            body: JSON.stringify(dados),
+          });
+        } else {
+          componenteSalvo = await api.request('/componentes', {
+            method: 'POST',
+            body: JSON.stringify(dados),
+          });
+        }
+
+        await carregarComponentes();
+        if (!componentes.some(function(c) { return c.id === componenteSalvo.id; })) {
+          throw new Error(
+            'A API confirmou o salvamento, mas não encontrou a peça ao atualizar a lista. ' +
+            'Confira se o pgAdmin está conectado ao mesmo banco da API.'
+          );
+        }
+        fecharModal('modal-form');
+        mostrarToast(
+          (id ? 'Componente atualizado' : 'Componente salvo no banco') +
+          ' (ID ' + componenteSalvo.id + ').'
+        );
+      } catch (error) {
+        mostrarToast('Não foi possível salvar o componente: ' + error.message, true);
+      } finally {
+        botaoSalvar.disabled = false;
+      }
+    }
+
+    async function carregarComponentes() {
+      var dados = await obterComponentesPainel();
+      componentes = dados.map(function(c) {
+        return {
+          id: c.id,
+          nome: c.nome,
+          categoria: c.categoria_id,
+          specs: c.specs || '',
+          preco: Number(c.preco),
+          marca: c.marca || '',
+          serie: c.serie || '',
+          imagem: c.imagem || '',
+          soquete: c.soquete || '',
+          tipo_memoria: c.tipo_memoria || '',
+          formato: c.formato || '',
+          formatos_suportados: c.formatos_suportados || [],
+          comprimento_mm: c.comprimento_mm || null,
+          comprimento_gpu_max_mm: c.comprimento_gpu_max_mm || null,
+          consumo_w: c.consumo_w || null,
+          potencia_w: c.potencia_w || null,
+          ativo: c.ativo,
+        };
+      });
+      var ativos = componentes.filter(function(c) { return c.ativo; }).length;
+      var inativos = componentes.length - ativos;
+      document.getElementById('componentes-status').textContent = apiSemListaAdmin
+        ? ativos + ' ativos, ' + inativos + ' inativos · API antiga; reinicie o backend para habilitar a lista administrativa protegida · API: ' + api.baseURL
+        : ativos + ' ativos, ' + inativos + ' inativos · API: ' + api.baseURL;
+      renderTabela();
+      renderCategorias();
+    }
+
+    async function alterarStatusComponente(componenteId, ativo) {
+      try {
+        await api.request(`/componentes/${encodeURIComponent(componenteId)}`, {
+          method: 'PUT',
+          body: JSON.stringify({ ativo: ativo }),
+        });
+        await carregarComponentes();
+        mostrarToast(ativo ? 'Componente reativado.' : 'Componente desativado.');
+      } catch (error) {
+        mostrarToast('Não foi possível atualizar o componente: ' + error.message, true);
+      }
+    }
+
+    // ── MODAL EXCLUIR ───────────────────────────────────────────
+    function abrirModalExcluir(id) {
+      var c = componentes.find(function(x){ return x.id === id; });
+      if (!c) return;
+      idExcluindo = id;
+      document.getElementById('excluir-desc').textContent = 'Deseja remover "' + c.nome + '"? Esta ação não pode ser desfeita.';
+      document.getElementById('modal-excluir').classList.add('aberto');
+    }
+
+    async function confirmarExclusao() {
+      var botaoExcluir = document.querySelector('#modal-excluir .btn-excluir-confirmar');
+      botaoExcluir.disabled = true;
+      try {
+        await api.request(`/componentes/${encodeURIComponent(idExcluindo)}`, {
+          method: 'DELETE',
+        });
+        await carregarComponentes();
+        fecharModal('modal-excluir');
+        mostrarToast('Componente desativado; ele continua salvo no banco.');
+        idExcluindo = null;
+      } catch (error) {
+        mostrarToast('Não foi possível remover o componente: ' + error.message, true);
+      } finally {
+        botaoExcluir.disabled = false;
+      }
+    }
+
+    // ── FECHAR MODAL ────────────────────────────────────────────
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove('aberto');
+    }
+
+    // fechar clicando fora
+    document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) overlay.classList.remove('aberto');
+      });
+    });
+
+    // ── TOAST ───────────────────────────────────────────────────
+    function mostrarToast(msg, erro) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className   = 'toast visivel' + (erro ? ' erro' : '');
+      setTimeout(function(){ t.className = 'toast'; }, 3000);
+    }
+
+    // ── INICIALIZA ──────────────────────────────────────────────
+    document.getElementById('rodape-tabela').textContent = 'Carregando componentes...';
+    carregarDadosAdmin();
+  </script>
+
+</body>
+</html>

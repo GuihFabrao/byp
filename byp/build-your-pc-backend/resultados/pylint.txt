@@ -1,0 +1,27 @@
+************* Module routers.auth
+routers\auth.py:23:0: C0301: Line too long (112/100) (line-too-long)
+routers\auth.py:41:0: C0301: Line too long (106/100) (line-too-long)
+routers\auth.py:47:0: C0301: Line too long (110/100) (line-too-long)
+routers\auth.py:93:0: C0301: Line too long (107/100) (line-too-long)
+routers\auth.py:20:0: C0116: Missing function or method docstring (missing-function-docstring)
+routers\auth.py:37:0: C0116: Missing function or method docstring (missing-function-docstring)
+routers\auth.py:51:0: C0116: Missing function or method docstring (missing-function-docstring)
+routers\auth.py:56:0: C0116: Missing function or method docstring (missing-function-docstring)
+routers\auth.py:86:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module security
+security.py:89:0: C0301: Line too long (110/100) (line-too-long)
+security.py:22:0: C0116: Missing function or method docstring (missing-function-docstring)
+security.py:26:0: C0116: Missing function or method docstring (missing-function-docstring)
+security.py:30:0: C0116: Missing function or method docstring (missing-function-docstring)
+security.py:43:0: C0116: Missing function or method docstring (missing-function-docstring)
+security.py:47:0: C0116: Missing function or method docstring (missing-function-docstring)
+security.py:76:8: W0707: Consider explicitly re-raising using 'except JWTError as exc' and 'raise credenciais_invalidas from exc' (raise-missing-from)
+security.py:87:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module config
+config.py:96:0: C0301: Line too long (118/100) (line-too-long)
+config.py:108:0: C0303: Trailing whitespace (trailing-whitespace)
+config.py:115:0: C0303: Trailing whitespace (trailing-whitespace)
+
+-----------------------------------
+Your code has been rated at 8.86/10
+

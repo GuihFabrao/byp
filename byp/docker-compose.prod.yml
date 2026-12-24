@@ -1,0 +1,125 @@
+version: '3.8'
+
+# ════════════════════════════════════════════════════════════════
+# Build Your PC — Production docker-compose.yml
+# 
+# USE: docker-compose -f docker-compose.prod.yml up
+# ════════════════════════════════════════════════════════════════
+
+services:
+  # ── DATABASE ──────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: byp_postgres_prod
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD}
+      POSTGRES_DB: build_your_pc
+      TZ: UTC
+    
+    # Não expor porta em produção (acesso só interno)
+    # ports:
+    #   - "5432:5432"
+    
+    volumes:
+      - postgres_data_prod:/var/lib/postgresql/data
+    
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    
+    networks:
+      - byp_network_prod
+    
+    restart: always
+    
+    # Limites de recursos
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # ── API ───────────────────────────────────────────────────────────
+  api:
+    build:
+      context: ./build-your-pc-backend
+      dockerfile: Dockerfile
+    container_name: byp_api_prod
+    
+    environment:
+      # Database
+      DATABASE_URL: postgresql+psycopg2://${DB_USER:-postgres}:${DB_PASSWORD:?Configure DB_PASSWORD}@postgres:5432/build_your_pc
+      
+      # JWT - ⚠️ MUDAR PARA CHAVE SEGURA!
+      JWT_SECRET: ${JWT_SECRET:?Configure JWT_SECRET}
+      JWT_EXPIRA_MINUTOS: 1440
+      
+      # CORS - Apenas domínios permitidos
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      
+      # Ambiente de produção
+      ENVIRONMENT: production
+      DEBUG: False
+      LOG_LEVEL: WARNING
+
+      # E-mail de recuperação de senha
+      SMTP_SERVER: ${SMTP_SERVER:?Configure SMTP_SERVER no ambiente de produção}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@buildyourpc.com}
+    
+    depends_on:
+      postgres:
+        condition: service_healthy
+    
+    networks:
+      - byp_network_prod
+    
+    restart: always
+    
+    # Limites de recursos
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    
+    # Log driver para serviços de cloud
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ── FRONTEND E REVERSE PROXY ──────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: byp_nginx_prod
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./build-your-pc-main:/usr/share/nginx/html:ro
+    depends_on:
+      - api
+    networks:
+      - byp_network_prod
+    restart: always
+
+volumes:
+  postgres_data_prod:
+    driver: local
+
+networks:
+  byp_network_prod:
+    driver: bridge

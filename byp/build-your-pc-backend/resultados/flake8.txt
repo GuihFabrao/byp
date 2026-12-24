@@ -1,0 +1,4 @@
+config.py:108:1: W293 blank line contains whitespace
+config.py:115:1: W293 blank line contains whitespace
+2     W293 blank line contains whitespace
+2

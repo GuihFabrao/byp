@@ -1,0 +1,134 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend
+configfile: pytest.ini (WARNING: ignoring pytest config in pyproject.toml!)
+plugins: anyio-4.14.2, platformdirs-4.14.8, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 99 items
+
+test_auth.py::TestCadastro::test_cadastro_sucesso PASSED                 [  1%]
+test_auth.py::TestCadastro::test_cadastro_email_duplicado PASSED         [  2%]
+test_auth.py::TestCadastro::test_cadastro_email_invalido PASSED          [  3%]
+test_auth.py::TestCadastro::test_cadastro_senha_fraca PASSED             [  4%]
+test_auth.py::TestCadastro::test_cadastro_nome_vazio PASSED              [  5%]
+test_auth.py::TestLogin::test_login_sucesso PASSED                       [  6%]
+test_auth.py::TestLogin::test_login_senha_incorreta PASSED               [  7%]
+test_auth.py::TestLogin::test_login_usuario_nao_existe PASSED            [  8%]
+test_auth.py::TestLogin::test_login_email_vazio PASSED                   [  9%]
+test_auth.py::TestLogin::test_login_sem_body PASSED                      [ 10%]
+test_auth.py::TestObterUsuarioAtual::test_obter_usuario_autenticado PASSED [ 11%]
+test_auth.py::TestObterUsuarioAtual::test_obter_usuario_sem_autenticacao PASSED [ 12%]
+test_auth.py::TestObterUsuarioAtual::test_obter_usuario_token_invalido PASSED [ 13%]
+test_auth.py::TestObterUsuarioAtual::test_obter_usuario_token_expirado PASSED [ 14%]
+test_auth.py::TestObterUsuarioAtual::test_obter_usuario_bearer_ausente PASSED [ 15%]
+test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_sucesso PASSED [ 16%]
+test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_email_inexistente PASSED [ 17%]
+test_auth.py::TestRecuperacaoSenha::test_token_email_inexistente_nao_pode_redefinir_senha PASSED [ 18%]
+test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_email_invalido PASSED [ 19%]
+test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_email_vazio PASSED [ 20%]
+test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_em_producao_sem_email PASSED [ 21%]
+test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_invalido_token PASSED [ 22%]
+test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_vazio PASSED    [ 23%]
+test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_fraca PASSED    [ 24%]
+test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_com_token_recebido PASSED [ 25%]
+test_auth.py::TestAutenticacaoFluxoCompleto::test_fluxo_cadastro_login_me PASSED [ 26%]
+test_auth.py::TestAutenticacaoFluxoCompleto::test_fluxo_multiplos_usuarios PASSED [ 27%]
+test_builds.py::TestListarBuilds::test_listar_builds_vazio PASSED        [ 28%]
+test_builds.py::TestListarBuilds::test_listar_builds_multiplas PASSED    [ 29%]
+test_builds.py::TestListarBuilds::test_listar_builds_sem_autenticacao PASSED [ 30%]
+test_builds.py::TestCriarBuild::test_criar_build_sucesso PASSED          [ 31%]
+test_builds.py::TestCriarBuild::test_criar_build_nome_vazio PASSED       [ 32%]
+test_builds.py::TestCriarBuild::test_criar_build_sem_nome PASSED         [ 33%]
+test_builds.py::TestCriarBuild::test_criar_build_nome_muito_longo PASSED [ 34%]
+test_builds.py::TestCriarBuild::test_criar_build_sem_autenticacao PASSED [ 35%]
+test_builds.py::TestObterBuild::test_obter_build_sucesso PASSED          [ 36%]
+test_builds.py::TestObterBuild::test_obter_build_nao_existe PASSED       [ 37%]
+test_builds.py::TestObterBuild::test_obter_build_outro_usuario PASSED    [ 38%]
+test_builds.py::TestObterBuild::test_obter_build_sem_autenticacao PASSED [ 39%]
+test_builds.py::TestRenomearBuild::test_renomear_build_sucesso PASSED    [ 40%]
+test_builds.py::TestRenomearBuild::test_renomear_build_nome_vazio PASSED [ 41%]
+test_builds.py::TestRenomearBuild::test_renomear_build_sem_autenticacao PASSED [ 42%]
+test_builds.py::TestDeletarBuild::test_deletar_build_sucesso PASSED      [ 43%]
+test_builds.py::TestDeletarBuild::test_deletar_build_nao_existe PASSED   [ 44%]
+test_builds.py::TestDeletarBuild::test_deletar_build_sem_autenticacao PASSED [ 45%]
+test_builds.py::TestSelecionarComponente::test_selecionar_componente_sucesso PASSED [ 46%]
+test_builds.py::TestSelecionarComponente::test_selecionar_componente_invalido PASSED [ 47%]
+test_builds.py::TestSelecionarComponente::test_selecionar_componente_sem_autenticacao PASSED [ 48%]
+test_builds.py::TestRemoverComponente::test_remover_componente_sucesso PASSED [ 49%]
+test_builds.py::TestRemoverComponente::test_remover_componente_nao_existe PASSED [ 50%]
+test_builds.py::TestRemoverComponente::test_remover_componente_sem_autenticacao PASSED [ 51%]
+test_builds.py::TestFluxoCompletoBuild::test_fluxo_criar_popular_consultar_deletar PASSED [ 52%]
+test_componentes.py::TestListarComponentes::test_listar_componentes_sucesso PASSED [ 53%]
+test_componentes.py::TestListarComponentes::test_listar_componentes_pode_incluir_inativos PASSED [ 54%]
+test_componentes.py::TestListarComponentes::test_listar_componentes_por_categoria PASSED [ 55%]
+test_componentes.py::TestListarComponentes::test_listar_componentes_categoria_inexistente PASSED [ 56%]
+test_componentes.py::TestListarComponentes::test_listar_componentes_busca_por_nome PASSED [ 57%]
+test_componentes.py::TestListarComponentes::test_listar_componentes_preco_minimo PASSED [ 58%]
+test_componentes.py::TestListarComponentes::test_listar_componentes_preco_maximo PASSED [ 59%]
+test_componentes.py::TestListarComponentes::test_listar_componentes_preco_intervalo PASSED [ 60%]
+test_componentes.py::TestListarComponentes::test_listar_componentes_paginacao PASSED [ 61%]
+test_componentes.py::TestListarComponentesAdmin::test_admin_lista_componentes_inativos PASSED [ 62%]
+test_componentes.py::TestListarComponentesAdmin::test_usuario_regular_nao_lista_todos_componentes PASSED [ 63%]
+test_componentes.py::TestObterComponente::test_obter_componente_sucesso PASSED [ 64%]
+test_componentes.py::TestObterComponente::test_obter_componente_nao_existe PASSED [ 65%]
+test_componentes.py::TestObterComponente::test_obter_componente_id_invalido PASSED [ 66%]
+test_componentes.py::TestListarCategorias::test_listar_categorias_sucesso PASSED [ 67%]
+test_componentes.py::TestListarCategorias::test_listar_categorias_nomes_corretos PASSED [ 68%]
+test_componentes.py::TestSeedInicial::test_seed_default_catalog_popula_banco_vazio PASSED [ 69%]
+test_componentes.py::TestCriarComponente::test_criar_componente_admin_sucesso PASSED [ 70%]
+test_componentes.py::TestCriarComponente::test_componente_criado_aparece_na_listagem PASSED [ 71%]
+test_componentes.py::TestCriarComponente::test_criar_componente_usuario_regular_rejeitado PASSED [ 72%]
+test_componentes.py::TestCriarComponente::test_criar_componente_sem_autenticacao PASSED [ 73%]
+test_componentes.py::TestCriarComponente::test_criar_componente_nome_vazio PASSED [ 74%]
+test_componentes.py::TestCriarComponente::test_criar_componente_preco_negativo PASSED [ 75%]
+test_componentes.py::TestCriarComponente::test_criar_componente_categoria_invalida PASSED [ 76%]
+test_componentes.py::TestAtualizarComponente::test_atualizar_componente_admin_sucesso PASSED [ 77%]
+test_componentes.py::TestAtualizarComponente::test_atualizar_componente_usuario_regular_rejeitado PASSED [ 78%]
+test_componentes.py::TestAtualizarComponente::test_atualizar_componente_nao_existe PASSED [ 79%]
+test_componentes.py::TestDeletarComponente::test_deletar_componente_admin_sucesso PASSED [ 80%]
+test_componentes.py::TestDeletarComponente::test_deletar_componente_usuario_regular_rejeitado PASSED [ 81%]
+test_componentes.py::TestDeletarComponente::test_deletar_componente_nao_existe PASSED [ 82%]
+test_componentes.py::TestPermissoesComponentes::test_listar_componentes_nao_requer_autenticacao PASSED [ 83%]
+test_componentes.py::TestPermissoesComponentes::test_categorias_nao_requer_autenticacao PASSED [ 84%]
+test_componentes.py::TestPermissoesComponentes::test_criar_requer_admin PASSED [ 85%]
+test_componentes.py::TestPermissoesComponentes::test_atualizar_requer_admin PASSED [ 86%]
+test_componentes.py::TestPermissoesComponentes::test_deletar_requer_admin PASSED [ 87%]
+test_usuarios.py::TestListarUsuarios::test_listar_usuarios_admin_sucesso PASSED [ 88%]
+test_usuarios.py::TestListarUsuarios::test_listar_usuarios_usuario_regular_rejeitado PASSED [ 89%]
+test_usuarios.py::TestListarUsuarios::test_listar_usuarios_sem_autenticacao PASSED [ 90%]
+test_usuarios.py::TestListarUsuarios::test_listar_usuarios_multiplos PASSED [ 91%]
+test_usuarios.py::TestListarUsuarios::test_listar_usuarios_token_invalido PASSED [ 92%]
+test_usuarios.py::TestListarUsuarios::test_listar_usuarios_nao_retorna_senhas PASSED [ 93%]
+test_usuarios.py::TestListarUsuarios::test_listar_usuarios_retorna_campos_esperados PASSED [ 94%]
+test_usuarios.py::TestGerenciarUsuarios::test_admin_atualiza_perfil_e_status PASSED [ 95%]
+test_usuarios.py::TestGerenciarUsuarios::test_usuario_regular_nao_pode_gerenciar_usuarios PASSED [ 96%]
+test_usuarios.py::TestGerenciarUsuarios::test_admin_nao_pode_alterar_propria_conta PASSED [ 97%]
+test_usuarios.py::TestGerenciarUsuarios::test_atualizacao_rejeita_usuario_inexistente PASSED [ 98%]
+test_usuarios.py::TestGerenciarUsuarios::test_atualizacao_rejeita_payload_vazio PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.7-final-0 _______________
+
+Name                     Stmts   Miss   Cover   Missing
+-------------------------------------------------------
+check_setup.py             121    121   0.00%   9-185
+config.py                   60      8  86.67%   19, 35, 106-118
+conftest.py                114      4  96.49%   40-44
+database.py                 11      4  63.64%   17-21
+files\__init__.py            2      0 100.00%
+files\models.py              1      0 100.00%
+files\security.py            1      0 100.00%
+main.py                     30      1  96.67%   89
+migrar_banco.py             20     20   0.00%   2-32
+models.py                   68      0 100.00%
+routers\__init__.py          0      0 100.00%
+routers\auth.py             60      2  96.67%   44, 102
+routers\builds.py           63      4  93.65%   105, 110-112
+routers\componentes.py      70      2  97.14%   38, 104
+routers\usuarios.py         28      3  89.29%   47-52
+schemas.py                 115      5  95.65%   29, 101, 143, 164, 168
+security.py                 53      3  94.34%   34, 74, 83
+-------------------------------------------------------
+TOTAL                      817    177  78.34%
+====================== 99 passed, 100 warnings in 26.53s ======================

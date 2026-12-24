@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas Builds - Build Your PC</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet"/>
+  
+  <style>
+    /* Estilos Básicos */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    
+    /* Forçamos o fundo do navegador a nascer escuro, eliminando o flash branco */
+    html {
+      background-color: #0b0c10 !important;
+    }
+
+    body { 
+      background-color: #0b0c10; 
+      color: #c5c6c7; 
+      padding: 40px;
+      opacity: 1;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    /* Se o script disparar a saída, o body desbota para o fundo escuro do html */
+    body.pagina-saindo {
+      opacity: 0 !important;
+    }
+    
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 2px solid #1f2833; padding-bottom: 20px; }
+    .header-titulo h1 { font-family: 'Orbitron', sans-serif; color: #00ffae; font-size: 24px; letter-spacing: 1px; }
+    .header-titulo p { color: #666; font-size: 14px; margin-top: 4px; }
+    
+    .btn-voltar { background: none; border: none; color: #00ffae; font-size: 20px; cursor: pointer; margin-right: 15px; text-decoration: none; }
+    .btn-voltar:hover { color: #fff; }
+    
+    .grid-builds { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .card-build { background: #151922; border: 1px solid #232936; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
+    .card-build:hover { border-color: #00ffae; transform: translateY(-2px); }
+    
+    .build-nome { color: #fff; font-size: 18px; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; font-family: 'Orbitron', sans-serif; }
+    .build-meta { color: #555; font-size: 12px; margin-bottom: 16px; }
+    .build-preco { color: #00ffae; font-size: 20px; font-weight: bold; margin-bottom: 20px; font-family: 'Orbitron', sans-serif; }
+    
+    .card-acoes { display: flex; gap: 12px; border-top: 1px solid #232936; padding-top: 16px; }
+    .btn-card { flex: 1; padding: 10px; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
+    .btn-editar { background: #00ffae; color: #0b0c10; font-family: 'Orbitron', sans-serif; font-size: 12px; }
+    .btn-editar:hover { background: #00cc8c; box-shadow: 0 0 10px rgba(0, 255, 174, 0.2); }
+    .btn-remover { background: #232936; color: #ff4d4d; border: 1px solid #3a4454; font-family: 'Orbitron', sans-serif; font-size: 12px; }
+    .btn-remover:hover { background: #ff4d4d; color: #fff; box-shadow: 0 0 10px rgba(255, 77, 77, 0.2); }
+    
+    .vazio { grid-column: 1 / -1; text-align: center; padding: 60px; color: #555; }
+    .vazio i { font-size: 48px; margin-bottom: 16px; color: #1f2833; }
+
+    /* ── ESTILOS DO MODAL CUSTOMIZADO DE CONFIRMAÇÃO ── */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(4, 5, 8, 0.9);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.aberto {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-byp {
+      background: #11141e;
+      border: 1px solid #202736;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 450px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 77, 77, 0.05);
+      text-align: left;
+    }
+
+    .modal-byp-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      color: #ff4d4d;
+      font-size: 18px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-byp-body p {
+      color: #8e94a6;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .modal-byp-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn-modal {
+      font-family: 'Orbitron', sans-serif;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 20px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-modal-cancelar {
+      background: #232936;
+      color: #c5c6c7;
+      border: 1px solid #3a4454;
+    }
+
+    .btn-modal-cancelar:hover {
+      background: #2d3545;
+      color: #fff;
+    }
+
+    .btn-modal-excluir {
+      background: #ff4d4d;
+      color: #fff;
+    }
+
+    .btn-modal-excluir:hover {
+      background: #e03e3e;
+      box-shadow: 0 4px 15px rgba(255, 77, 77, 0.3);
+    }
+
+    /* ── TRANSIÇÃO DE TELA (PRELOADER) ── */
+    .page-transition {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #0b0c10;
+      z-index: 9999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.4s ease, visibility 0.4s;
+    }
+
+    .page-transition.loaded {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-byp {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-loader {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      color: #00ffae;
+      letter-spacing: 4px;
+      font-weight: bold;
+      text-shadow: 0 0 15px rgba(0, 255, 174, 0.5);
+      animation: pulsar 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulsar {
+      0%, 100% { opacity: 0.5; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* ── WIDGET DE ACESSIBILIDADE FLUTUANTE ───────────────────── */
+    .a11y-widget {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      z-index: 999999;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .a11y-btn-flutuante {
+      background: #00ffae;
+      color: #0b0c10;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(0, 255, 174, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .a11y-btn-flutuante:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(0, 255, 174, 0.7);
+    }
+
+    .a11y-menu {
+      position: absolute;
+      bottom: 65px;
+      left: 0;
+      background: rgba(17, 20, 30, 0.95);
+      border: 1px solid #202736;
+      border-radius: 8px;
+      width: 240px;
+      padding: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .a11y-menu.aberto {
+      display: flex;
+    }
+
+    .a11y-header {
+      font-family: 'Orbitron', sans-serif;
+      color: #00ffae;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #202736;
+      padding-bottom: 8px;
+      text-align: center;
+    }
+
+    .a11y-menu button {
+      background: rgba(24, 29, 42, 0.6);
+      border: 1px solid #2d374d;
+      color: #c5c6c7;
+      padding: 10px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Segoe UI', sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    .a11y-menu button i {
+      color: #00ffae;
+      font-size: 14px;
+      width: 16px;
+      text-align: center;
+    }
+
+    .a11y-menu button:hover {
+      border-color: #00ffae;
+      color: #fff;
+      background: #1e2535;
+      transform: translateX(3px);
+    }
+
+    /* ── CLASSES INTERNAS DE MODIFICAÇÃO (BODY) ───────────────── */
+    body.fonte-aumentar p, body.fonte-aumentar span, body.fonte-aumentar button, body.fonte-aumentar td, body.fonte-aumentar label {
+      font-size: 115% !important;
+    }
+    body.fonte-aumentar h1 { font-size: 130% !important; }
+    body.fonte-aumentar h2 { font-size: 125% !important; }
+
+    body.fonte-diminuir p, body.fonte-diminuir span, body.fonte-diminuir button, body.fonte-diminuir td, body.fonte-diminuir label {
+      font-size: 90% !important;
+    }
+
+    body.fonte-dislexia * {
+      font-family: Arial, sans-serif !important;
+      letter-spacing: 0.08em !important;
+      word-spacing: 0.12em !important;
+      line-height: 1.7 !important;
+    }
+
+    body.alto-contraste {
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.alto-contraste .card, 
+    body.alto-contraste .card-build, 
+    body.alto-contraste .modal-byp,
+    body.alto-contraste .diff-box {
+      background: #000000 !important;
+      border: 2px solid #ffffff !important;
+    }
+    body.alto-contraste * {
+      color: #ffffff !important;
+    }
+    body.alto-contraste button, body.alto-contraste .btn-cta-final {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 2px solid #ffffff !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-transition" id="page-preloader">
+      <div class="loader-byp">
+          <span class="logo-loader">BYP</span>
+          <div class="barra-progresso"></div>
+      </div>
+  </div>
+
+  <header class="header">
+    <div style="display: flex; align-items: center;">
+      <a href="montagem.html" class="btn-voltar" title="Voltar para Montagem"><i class="fa-solid fa-arrow-left"></i></a>
+      <div class="header-titulo">
+        <h1>MINHAS BUILDS SALVAS</h1>
+        <p>Gerencie e carregue suas configurações personalizadas</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid-builds" id="container-builds"></div>
+
+  <div class="modal-overlay" id="modal-deletar-build">
+    <div class="modal-byp">
+      <div class="modal-byp-header">
+        <h2><i class="fa-solid fa-triangle-exclamation"></i> REMOVER CONFIGURAÇÃO?</h2>
+      </div>
+      <div class="modal-byp-body">
+        <p>Tem a certeza de que deseja excluir esta configuração de build? Esta ação não poderá ser desfeita.</p>
+      </div>
+      <div class="modal-byp-footer">
+        <button class="btn-modal btn-modal-cancelar" onclick="fecharModalDeletar()">Cancelar</button>
+        <button class="btn-modal btn-modal-excluir" onclick="confirmarExclusaoCustom()">Excluir Build</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/acessibilidade.js"></script>
+  <script src="../js/api-config.js"></script>
+  <script src="../js/api.js?v=20261130-1"></script>
+  <script>
+    var idBuildParaDeletar = "";
+    var listaBuilds = [];
+
+    async function renderizarBuilds() {
+      var container = document.getElementById('container-builds');
+
+      if (!api.isAuthenticated()) {
+        window.location.replace('login.html');
+        return;
+      }
+
+      container.innerHTML = '<div class="vazio"><p>Carregando builds...</p></div>';
+
+      try {
+        listaBuilds = await api.listarMinhasBuild();
+      } catch (error) {
+        if (!api.isAuthenticated()) {
+          window.location.replace('login.html');
+          return;
+        }
+
+        var aviso = document.createElement('div');
+        aviso.className = 'vazio';
+        aviso.textContent = 'Não foi possível carregar suas builds: ' + error.message;
+        container.replaceChildren(aviso);
+        return;
+      }
+
+      if (listaBuilds.length === 0) {
+        container.innerHTML = `
+          <div class="vazio">
+            <i class="fa-solid fa-folder-open"></i>
+            <p>Você ainda não possui nenhuma build salva.</p>
+          </div>`;
+        return;
+      }
+
+      container.replaceChildren(...listaBuilds.map(function(build) {
+        var card = document.createElement('div');
+        card.className = 'card-build';
+
+        var detalhes = document.createElement('div');
+        var nome = document.createElement('div');
+        nome.className = 'build-nome';
+        nome.textContent = build.nome;
+
+        var data = new Date(build.atualizado_em || build.criado_em);
+        var meta = document.createElement('div');
+        meta.className = 'build-meta';
+        var calendario = document.createElement('i');
+        calendario.className = 'fa-regular fa-calendar';
+        meta.append(calendario, document.createTextNode(' Salva em: ' + data.toLocaleDateString('pt-BR')));
+
+        var preco = document.createElement('div');
+        preco.className = 'build-preco';
+        preco.textContent = 'R$ ' + Number(build.total || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+        detalhes.append(nome, meta, preco);
+
+        var acoes = document.createElement('div');
+        acoes.className = 'card-acoes';
+
+        var editar = document.createElement('button');
+        editar.type = 'button';
+        editar.className = 'btn-card btn-editar';
+        editar.innerHTML = '<i class="fa-regular fa-pen-to-square"></i> Editar';
+        editar.addEventListener('click', function() { carregarBuild(build.id); });
+
+        var remover = document.createElement('button');
+        remover.type = 'button';
+        remover.className = 'btn-card btn-remover';
+        remover.title = 'Excluir';
+        remover.innerHTML = '<i class="fa-regular fa-trash-can"></i> Remover';
+        remover.addEventListener('click', function() { deletarBuild(build.id); });
+
+        acoes.append(editar, remover);
+        card.append(detalhes, acoes);
+        return card;
+      }));
+    }
+
+    function carregarBuild(id) {
+      var buildEscolhida = listaBuilds.find(function(build) { return build.id === id; });
+      if (buildEscolhida) {
+        localStorage.setItem('byp_id_build_atual', buildEscolhida.id);
+        localStorage.setItem('byp_nome_build_atual', buildEscolhida.nome);
+        window.location.href = 'montagem.html';
+      }
+    }
+
+    function deletarBuild(id) {
+      idBuildParaDeletar = id;
+      document.getElementById('modal-deletar-build').classList.add('aberto');
+    }
+
+    function fecharModalDeletar() {
+      idBuildParaDeletar = "";
+      document.getElementById('modal-deletar-build').classList.remove('aberto');
+    }
+
+    async function confirmarExclusaoCustom() {
+      if (idBuildParaDeletar === "") return;
+
+      try {
+        await api.excluirBuild(idBuildParaDeletar);
+      } catch (error) {
+        if (!api.isAuthenticated()) {
+          window.location.replace('login.html');
+          return;
+        }
+        alert('Não foi possível excluir a build: ' + error.message);
+        return;
+      }
+
+      if (localStorage.getItem('byp_id_build_atual') === idBuildParaDeletar) {
+        localStorage.removeItem('byp_id_build_atual');
+        localStorage.removeItem('byp_nome_build_atual');
+      }
+
+      fecharModalDeletar();
+      await renderizarBuilds();
+    }
+
+    renderizarBuilds();
+
+    // Controla o sumiço do Preloader assim que a página está pronta
+    window.addEventListener('DOMContentLoaded', function() {
+      const preloader = document.getElementById('page-preloader');
+      if (preloader) {
+        setTimeout(function() {
+          preloader.classList.add('loaded');
+        }, 200); 
+      }
+    });
+  </script>
+</body>
+</html>

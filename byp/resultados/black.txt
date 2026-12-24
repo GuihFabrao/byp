@@ -1,0 +1,4 @@
+Usage: python -m black [OPTIONS] SRC ...
+Try 'python -m black --help' for help.
+
+Error: Invalid value for 'SRC ...': Path 'routers\\auth.py' does not exist.

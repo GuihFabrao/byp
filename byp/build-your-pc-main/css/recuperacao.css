@@ -1,0 +1,365 @@
+ /* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-card {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUp 0.35s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 1️⃣ Página inteira */
+.page {
+  position: relative;
+  min-height: 100vh;
+  background: url("../img/placadevideo.png") no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+/* 2️⃣ Overlay escuro por cima da imagem */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.436);
+}
+
+/* 3️⃣ Card de login */
+.login-card {
+  position: relative;
+  width: 380px;
+  padding: 40px 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  background: rgba(25, 9, 51, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgb(255, 255, 255);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  text-align: center;
+  z-index: 1;
+}
+
+/* 4️⃣ Header (BYP + Login) */
+.login-header {
+  margin-bottom: 30px;
+}
+
+.login-header .logo {
+  font-size: 48px;
+  letter-spacing: 4px;
+  margin-bottom: 5px;
+  font-family: 'Orbitron', sans-serif;
+  
+}
+
+.login-header .subtitle {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* 5️⃣ Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.reset-password-form,
+.new-password-form {
+  display: flex;
+  flex-direction: column;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.form-message {
+  min-height: 20px;
+  margin: 0 0 16px;
+  color: #00ffae;
+  overflow-wrap: anywhere;
+}
+
+.form-message.erro {
+  color: #ff8b8b;
+}
+
+.token-panel {
+  margin: 0 0 20px;
+  padding: 14px;
+  border: 1px solid rgba(0, 255, 174, 0.45);
+  border-radius: 12px;
+  background: rgba(0, 255, 174, 0.08);
+  overflow-wrap: anywhere;
+}
+
+.token-panel p + p {
+  margin-top: 10px;
+  color: #9fbcd3;
+  font-size: 13px;
+}
+
+.token-panel code {
+  display: block;
+  margin-top: 8px;
+  color: #00ffae;
+  user-select: all;
+}
+/* Campo (label + input) */
+.field {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-bottom: 20px;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 14px;
+  color: #9fbcd3;
+  
+}
+
+/* Inputs */
+.field input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+  
+}
+
+/* Botões base */
+.btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 25px;
+  border: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Botão principal */
+.primary {
+  background: #00ffae;
+  color: #000;;
+  text-decoration:none;
+  font-weight:bold;
+  margin-bottom: 20px;
+}
+
+/* Voltar */
+.back-link {
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  text-transform: uppercase;
+  
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ── WIDGET DE ACESSIBILIDADE FLUTUANTE ───────────────────── */
+
+.a11y-widget {
+  position: fixed;
+  bottom: 20px;
+  left: 20px; /* Mantém na esquerda para não cobrir Toasts na direita */
+  z-index: 999999;
+}
+
+.a11y-btn-flutuante {
+  background: #00ffae;
+  color: #0b0c10;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 255, 174, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.a11y-btn-flutuante:hover {
+  transform: scale(1.08);
+}
+
+.a11y-menu {
+  position: absolute;
+  bottom: 55px;
+  left: 0;
+  background: #11141e;
+  border: 1px solid #202736;
+  border-radius: 6px;
+  width: 220px;
+  padding: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a11y-menu.aberto {
+  display: flex;
+}
+
+.a11y-header {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffae;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #202736;
+  padding-bottom: 6px;
+}
+
+.a11y-menu button {
+  background: #181d2a;
+  border: 1px solid #2d374d;
+  color: #c5c6c7;
+  padding: 10px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.2s;
+}
+
+.a11y-menu button:hover {
+  border-color: #00ffae;
+  color: #fff;
+  background: #1e2535;
+}
+
+/* ── CLASSES INTERNAS DE MODIFICAÇÃO (BODY) ───────────────── */
+
+/* 1. Tamanhos de Fonte */
+body.fonte-aumentar p, body.fonte-aumentar span, body.fonte-aumentar button, body.fonte-aumentar td, body.fonte-aumentar label {
+  font-size: 115% !important;
+}
+body.fonte-aumentar h1 { font-size: 130% !important; }
+body.fonte-aumentar h2 { font-size: 125% !important; }
+
+body.fonte-diminuir p, body.fonte-diminuir span, body.fonte-diminuir button, body.fonte-diminuir td, body.fonte-diminuir label {
+  font-size: 90% !important;
+}
+
+/* 2. Fonte para Dislexia (Aumenta o tracking/spacing e força uma tipografia limpa) */
+body.fonte-dislexia * {
+  font-family: Arial, sans-serif !important;
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.12em !important;
+  line-height: 1.7 !important;
+}
+
+/* 3. Alto Contraste (Garante fundos totalmente pretos e textos com máxima legibilidade) */
+body.alto-contraste {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+body.alto-contraste .card, 
+body.alto-contraste .card-build, 
+body.alto-contraste .modal-byp,
+body.alto-contraste .diff-box {
+  background: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+body.alto-contraste * {
+  color: #ffffff !important;
+}
+body.alto-contraste button, body.alto-contraste .btn-cta-final {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Coloque isso logo no início do CSS da página */
+html {
+  background-color: #0b0c10 !important; /* Força o fundo a nascer escuro */
+}
+
+/* Coloque isso no final do CSS da página (Substituindo o "body { opacity: 0 }" antigo) */
+body { 
+  background-color: #0b0c10; 
+  color: #c5c6c7; 
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+body.pagina-saindo {
+  opacity: 0 !important;
+}
+
+/* Estilo do Preloader */
+.page-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #0b0c10;
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.page-transition.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-byp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-loader {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  color: #00ffae;
+  letter-spacing: 4px;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(0, 255, 174, 0.5);
+  animation: pulsar 1.2s infinite ease-in-out;
+}
+
+@keyframes pulsar {
+  0%, 100% { opacity: 0.5; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+}

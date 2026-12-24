@@ -1,0 +1,355 @@
+/* ── RESET BÁSICO ────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── ANIMAÇÃO DE ENTRADA ────────────────────────────────── */
+.login-card {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeUp 0.35s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── PÁGINA INTEIRA ──────────────────────────────────────── */
+.page {
+  position: relative;
+  min-height: 100vh;
+  background: url("../img/placadevideo.png") no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  padding: 20px 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.434);
+}
+
+/* ── CARD DE LOGIN COMPACTADO ───────────────────────────── */
+.login-card {
+  position: relative;
+  width: 390px;
+  padding: 25px 30px; /* Reduzido para encaixe perfeito em 100% de zoom */
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  background: rgba(25, 9, 51, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgb(255, 255, 255);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  z-index: 1;
+}
+
+/* ── HEADER ──────────────────────────────────────────────── */
+.login-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.login-header .logo {
+  font-size: 34px;
+  letter-spacing: 3px;
+  margin-bottom: 2px;
+  font-family: 'Orbitron', sans-serif;
+  color: #fff;
+}
+
+.login-header .subtitle {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  font-family: 'Orbitron', sans-serif;
+  color: #9fbcd3;
+}
+
+/* ── FORMULÁRIO E CAMPOS ────────────────────────────────── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-size: 12px;
+  color: #9fbcd3;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.field input:focus {
+  border-color: #00ffae;
+}
+
+/* Input Wrapper (Olho da Senha) */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  padding-right: 40px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #888;
+}
+
+/* Link Esqueci Minha Senha */
+.forgot-wrapper {
+  text-align: left;
+  margin-top: -4px;
+  margin-bottom: 14px;
+}
+
+.forgot-password {
+  font-size: 13px;
+  color: #9fbcd3;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgot-password:hover {
+  color: #00ffae;
+  text-decoration: underline;
+}
+
+/* ── BOTÃO PRINCIPAL ────────────────────────────────────── */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  background: #00ffae;
+  color: #000;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  background: #00d494;
+  transform: scale(1.01);
+  box-shadow: 0 0 15px rgba(0, 255, 174, 0.3);
+}
+
+/* Texto Alternar para Cadastro */
+.register-text {
+  font-size: 13px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  color: #aaa;
+  text-align: center;
+}
+
+.cadastrofinal {
+  color: #00ffae;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.cadastrofinal:hover {
+  text-decoration: underline;
+}
+
+/* ── BOTÕES DE LOGIN SOCIAL (SSO) ───────────────────────── */
+.sso-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sso-divider::before,
+.sso-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sso-divider:not(:empty)::before { margin-right: .5em; }
+.sso-divider:not(:empty)::after { margin-left: .5em; }
+
+.sso-buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-sso {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-google:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.btn-github:hover {
+  background: #24292e;
+  border-color: #00ffae;
+  color: #00ffae;
+}
+
+/* Link Voltar */
+.back-link {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: #666;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #ff4d4d;
+}
+
+.required {
+  color: #ff4d4d;
+  margin-left: 4px;
+}
+
+/* ── CLASSES INTERNAS DE ACESSIBILIDADE (BODY COPIADO) ──── */
+body.fonte-aumentar p, body.fonte-aumentar span, body.fonte-aumentar button, body.fonte-aumentar td, body.fonte-aumentar label {
+  font-size: 115% !important;
+}
+body.fonte-diminuir p, body.fonte-diminuir span, body.fonte-diminuir button, body.fonte-diminuir td, body.fonte-diminuir label {
+  font-size: 90% !important;
+}
+body.fonte-dislexia * {
+  font-family: Arial, sans-serif !important;
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.12em !important;
+  line-height: 1.7 !important;
+}
+body.alto-contraste {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+body.alto-contraste .login-card {
+  background: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+body.alto-contraste * { color: #ffffff !important; }
+body.alto-contraste button, body.alto-contraste .btn {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Coloque isso logo no início do CSS da página */
+html {
+  background-color: #0b0c10 !important; /* Força o fundo a nascer escuro */
+}
+
+/* Coloque isso no final do CSS da página (Substituindo o "body { opacity: 0 }" antigo) */
+body { 
+  background-color: #0b0c10; 
+  color: #c5c6c7; 
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+body.pagina-saindo {
+  opacity: 0 !important;
+}
+
+/* Estilo do Preloader */
+.page-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #0b0c10;
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.page-transition.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-byp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-loader {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  color: #00ffae;
+  letter-spacing: 4px;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(0, 255, 174, 0.5);
+  animation: pulsar 1.2s infinite ease-in-out;
+}
+
+@keyframes pulsar {
+  0%, 100% { opacity: 0.5; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+}

@@ -1,0 +1,895 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\guilh\OneDrive\Documentos\build-your-pc-main
+plugins: anyio-4.14.2, platformdirs-4.14.8, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 99 items / 72 deselected / 27 selected
+
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_sucesso PASSED [  3%]
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_email_duplicado PASSED [  7%]
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_email_invalido PASSED [ 11%]
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_senha_fraca PASSED [ 14%]
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_nome_vazio PASSED [ 18%]
+build-your-pc-backend/test_auth.py::TestLogin::test_login_sucesso PASSED [ 22%]
+build-your-pc-backend/test_auth.py::TestLogin::test_login_senha_incorreta PASSED [ 25%]
+build-your-pc-backend/test_auth.py::TestLogin::test_login_usuario_nao_existe PASSED [ 29%]
+build-your-pc-backend/test_auth.py::TestLogin::test_login_email_vazio PASSED [ 33%]
+build-your-pc-backend/test_auth.py::TestLogin::test_login_sem_body PASSED [ 37%]
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_autenticado PASSED [ 40%]
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_sem_autenticacao PASSED [ 44%]
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_token_invalido PASSED [ 48%]
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_token_expirado PASSED [ 51%]
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_bearer_ausente PASSED [ 55%]
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_sucesso PASSED [ 59%]
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_email_inexistente PASSED [ 62%]
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_token_email_inexistente_nao_pode_redefinir_senha PASSED [ 66%]
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_email_invalido PASSED [ 70%]
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_email_vazio PASSED [ 74%]
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_em_producao_sem_email PASSED [ 77%]
+build-your-pc-backend/test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_invalido_token PASSED [ 81%]
+build-your-pc-backend/test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_vazio PASSED [ 85%]
+build-your-pc-backend/test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_fraca PASSED [ 88%]
+build-your-pc-backend/test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_com_token_recebido PASSED [ 92%]
+build-your-pc-backend/test_auth.py::TestAutenticacaoFluxoCompleto::test_fluxo_cadastro_login_me PASSED [ 96%]
+build-your-pc-backend/test_auth.py::TestAutenticacaoFluxoCompleto::test_fluxo_multiplos_usuarios PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+build-your-pc-backend\test_auth.py:22
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:23
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:23: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:37
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:37: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:38
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:38: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:49
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:49: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:50
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:50: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:64
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:64: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:65
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:65: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:79
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:79: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:80
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:80: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:98
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:98: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:99
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:99: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:113
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:113: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:114
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:114: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:130
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:130: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:131
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:131: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:144
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:144: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:145
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:145: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:158
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:158: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:159
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:159: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:170
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:170: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:171
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:171: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:185
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:185: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:186
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:186: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:193
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:193: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:194
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:194: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:204
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:204: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:205
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:205: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:216
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:216: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:217
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:217: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:231
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:231: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:232
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:232: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:246
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:246: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:247
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:247: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:259
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:259: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:260
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:260: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:275
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:275: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:276
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:276: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:286
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:286: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:287
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:287: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:297
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:297: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:298
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:298: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:315
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:315: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:316
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:316: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:329
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:329: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:330
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:330: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:343
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:343: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:344
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:344: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:357
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:357: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_auth.py:358
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:358: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:390
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:390: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_auth.py:391
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:391: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_auth.py:420
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:420: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_auth.py:421
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_auth.py:421: PytestUnknownMarkWarning: Unknown pytest.mark.auth - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.auth
+
+build-your-pc-backend\test_builds.py:24
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:24: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:25
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:25: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:37
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:37: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:38
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:38: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:67
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:67: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:68
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:68: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:79
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:79: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:80
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:80: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:94
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:94: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:95
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:95: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:108
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:108: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:109
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:109: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:122
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:122: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:123
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:123: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:137
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:137: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:138
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:138: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:151
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:151: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:152
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:152: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:171
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:171: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:172
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:172: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:181
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:181: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:182
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:182: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:200
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:200: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:201
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:201: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:214
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:214: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:215
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:215: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:238
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:238: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:239
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:239: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:259
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:259: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:260
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:260: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:276
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:276: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:277
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:277: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:298
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:298: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:299
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:299: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:308
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:308: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:309
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:309: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:322
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:322: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:323
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:323: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:357
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:357: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:358
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:358: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:381
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:381: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:382
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:382: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:398
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:398: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:399
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:399: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:441
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:441: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:442
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:442: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:461
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:461: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_builds.py:462
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:462: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_builds.py:475
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:475: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_builds.py:476
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_builds.py:476: PytestUnknownMarkWarning: Unknown pytest.mark.builds - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.builds
+
+build-your-pc-backend\test_componentes.py:26
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:26: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:27
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:27: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:43
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:43: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:44
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:44: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:66
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:66: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:67
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:67: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:83
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:83: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:84
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:84: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:95
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:95: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:96
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:96: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:111
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:111: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:112
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:112: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:126
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:126: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:127
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:127: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:141
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:141: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:142
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:142: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:156
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:156: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:157
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:157: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:170
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:170: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:171
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:171: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:184
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:184: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:185
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:185: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:197
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:197: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:198
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:198: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:216
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:216: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:217
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:217: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:224
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:224: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:225
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:225: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:236
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:236: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:237
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:237: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:249
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:249: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:250
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:250: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:274
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:274: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:275
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:275: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:299
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:299: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:300
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:300: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:320
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:320: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:321
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:321: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:344
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:344: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:345
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:345: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:361
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:361: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:362
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:362: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:377
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:377: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:378
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:378: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:393
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:393: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:394
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:394: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:409
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:409: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:410
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:410: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:429
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:429: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:430
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:430: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:458
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:458: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:459
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:459: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:478
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:478: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:479
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:479: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:496
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:496: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_componentes.py:497
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:497: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:520
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:520: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:521
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:521: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:539
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:539: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:540
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:540: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:553
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:553: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:554
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:554: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:563
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:563: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:564
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:564: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:573
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:573: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:574
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:574: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:591
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:591: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:592
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:592: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_componentes.py:611
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:611: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_componentes.py:612
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_componentes.py:612: PytestUnknownMarkWarning: Unknown pytest.mark.componentes - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.componentes
+
+build-your-pc-backend\test_usuarios.py:18
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_usuarios.py:35
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:35: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_usuarios.py:44
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:44: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_usuarios.py:51
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:51: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_usuarios.py:76
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:76: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_usuarios.py:86
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:86: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_usuarios.py:101
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:101: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_usuarios.py:120
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:120: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+build-your-pc-backend\test_usuarios.py:134
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:134: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_usuarios.py:146
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:146: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_usuarios.py:158
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:158: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend\test_usuarios.py:170
+  C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\build-your-pc-backend\test_usuarios.py:170: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_sucesso
+  build-your-pc-backend\test_auth.py:22: PytestWarning: The test <Function test_cadastro_sucesso> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_email_duplicado
+  build-your-pc-backend\test_auth.py:37: PytestWarning: The test <Function test_cadastro_email_duplicado> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_email_invalido
+  build-your-pc-backend\test_auth.py:49: PytestWarning: The test <Function test_cadastro_email_invalido> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_senha_fraca
+  build-your-pc-backend\test_auth.py:64: PytestWarning: The test <Function test_cadastro_senha_fraca> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestCadastro::test_cadastro_nome_vazio
+  build-your-pc-backend\test_auth.py:79: PytestWarning: The test <Function test_cadastro_nome_vazio> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestLogin::test_login_sucesso
+  build-your-pc-backend\test_auth.py:98: PytestWarning: The test <Function test_login_sucesso> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestLogin::test_login_senha_incorreta
+  build-your-pc-backend\test_auth.py:113: PytestWarning: The test <Function test_login_senha_incorreta> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestLogin::test_login_usuario_nao_existe
+  build-your-pc-backend\test_auth.py:130: PytestWarning: The test <Function test_login_usuario_nao_existe> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestLogin::test_login_email_vazio
+  build-your-pc-backend\test_auth.py:144: PytestWarning: The test <Function test_login_email_vazio> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestLogin::test_login_sem_body
+  build-your-pc-backend\test_auth.py:158: PytestWarning: The test <Function test_login_sem_body> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_autenticado
+  build-your-pc-backend\test_auth.py:170: PytestWarning: The test <Function test_obter_usuario_autenticado> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_sem_autenticacao
+  build-your-pc-backend\test_auth.py:185: PytestWarning: The test <Function test_obter_usuario_sem_autenticacao> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_token_invalido
+  build-your-pc-backend\test_auth.py:193: PytestWarning: The test <Function test_obter_usuario_token_invalido> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_token_expirado
+  build-your-pc-backend\test_auth.py:204: PytestWarning: The test <Function test_obter_usuario_token_expirado> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestObterUsuarioAtual::test_obter_usuario_bearer_ausente
+  build-your-pc-backend\test_auth.py:216: PytestWarning: The test <Function test_obter_usuario_bearer_ausente> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_sucesso
+  build-your-pc-backend\test_auth.py:231: PytestWarning: The test <Function test_solicitar_recuperacao_sucesso> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_email_inexistente
+  build-your-pc-backend\test_auth.py:246: PytestWarning: The test <Function test_solicitar_recuperacao_email_inexistente> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_token_email_inexistente_nao_pode_redefinir_senha
+  build-your-pc-backend\test_auth.py:259: PytestWarning: The test <Function test_token_email_inexistente_nao_pode_redefinir_senha> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_email_invalido
+  build-your-pc-backend\test_auth.py:275: PytestWarning: The test <Function test_solicitar_recuperacao_email_invalido> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_email_vazio
+  build-your-pc-backend\test_auth.py:286: PytestWarning: The test <Function test_solicitar_recuperacao_email_vazio> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRecuperacaoSenha::test_solicitar_recuperacao_em_producao_sem_email
+  build-your-pc-backend\test_auth.py:297: PytestWarning: The test <Function test_solicitar_recuperacao_em_producao_sem_email> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_invalido_token
+  build-your-pc-backend\test_auth.py:315: PytestWarning: The test <Function test_redefinir_senha_invalido_token> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_vazio
+  build-your-pc-backend\test_auth.py:329: PytestWarning: The test <Function test_redefinir_senha_vazio> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_fraca
+  build-your-pc-backend\test_auth.py:343: PytestWarning: The test <Function test_redefinir_senha_fraca> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestRedefinicaoSenha::test_redefinir_senha_com_token_recebido
+  build-your-pc-backend\test_auth.py:357: PytestWarning: The test <Function test_redefinir_senha_com_token_recebido> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.unit
+
+build-your-pc-backend/test_auth.py::TestAutenticacaoFluxoCompleto::test_fluxo_cadastro_login_me
+  build-your-pc-backend\test_auth.py:390: PytestWarning: The test <Function test_fluxo_cadastro_login_me> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.integration
+
+build-your-pc-backend/test_auth.py::TestAutenticacaoFluxoCompleto::test_fluxo_multiplos_usuarios
+  build-your-pc-backend\test_auth.py:420: PytestWarning: The test <Function test_fluxo_multiplos_usuarios> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    @pytest.mark.integration
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============== 27 passed, 72 deselected, 214 warnings in 5.71s ===============

@@ -1,0 +1,376 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d0d0d;
+      color: white;
+      min-height: 100vh;
+    }
+
+    /* Cabeçalho */
+    .header {
+      background-color: rgba(25, 9, 51, 0.97);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #00ffae;
+    }
+
+    .header a {
+      color: #00ffae;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      color: #00ffae;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: #9fbcd3;
+    }
+
+    /* Banner com imagem de fundo */
+    .banner {
+      background: url("../img/placadevideo.png") no-repeat center center/cover;
+      height: 140px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    /* Avatar */
+    .avatar {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background-color: #00ffae;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #000;
+      transform: translateY(50%);
+      border: 3px solid #0d0d0d;
+    }
+
+    /* Área principal */
+    .conteudo {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 60px 16px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Card */
+    .card {
+      background-color: rgba(25, 9, 51, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card-titulo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Campos de exibição */
+    .campo {
+      margin-bottom: 16px;
+    }
+
+    .campo label {
+      font-size: 12px;
+      color: #9fbcd3;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .campo p {
+      font-size: 15px;
+    }
+
+    #exibe-nome {
+        text-transform: capitalize;
+    }
+
+    .campo small {
+      font-size: 11px;
+      color: #555;
+    }
+
+    .campo input {
+      display: none;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .campo input:focus {
+      border-color: #00ffae;
+    }
+
+    /* Quando estiver editando, troca p por input */
+    .editando .campo p { display: none; }
+    .editando .campo input { display: block; }
+    .editando .btn-editar { display: none; }
+    .editando .btn-cancelar { display: inline-block; }
+    .editando .btn-salvar { display: inline-block; }
+
+
+    /* Wrapper de input com olho */
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper input {
+      display: block;
+      padding-right: 40px;
+    }
+
+    .input-wrapper button {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #555;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Botões */
+    .btn {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: 0.2s;
+    }
+
+    .btn-editar {
+      border: 1px solid #00ffae;
+      background: transparent;
+      color: #00ffae;
+    }
+
+    .btn-editar:hover {
+      background-color: #00ffae;
+      color: #000;
+    }
+
+    .btn-salvar {
+      display: none;
+      background-color: #00ffae;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .btn-cancelar {
+      display: none;
+      border: 1px solid #9fbcd3;
+      background: transparent;
+      color: #9fbcd3;
+    }
+
+    .btn-salvar:hover {
+      transform: scale(1.03);
+    }
+
+    .btn-cheio {
+      width: 100%;
+      padding: 13px;
+      border-radius: 25px;
+      border: none;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 1px;
+    }
+
+    .btn-verde {
+      background-color: #00ffae;
+      color: #000;
+      margin-top: 8px;
+    }
+
+    .btn-verde:hover { transform: scale(1.02); }
+
+    .btn-vermelho {
+      background: transparent;
+      border: 1px solid #ff4d4d;
+      color: #ff4d4d;
+    }
+
+    .btn-vermelho:hover {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background-color: #00ffae;
+      color: #000;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 12px 28px;
+      border-radius: 30px;
+      transition: transform 0.3s;
+      z-index: 99;
+    }
+
+    .toast.visivel { transform: translateX(-50%) translateY(0); }
+    .toast.erro { background-color: #ff4d4d; color: white; }
+
+    /* ── WIDGET DE ACESSIBILIDADE FLUTUANTE ───────────────────── */
+
+.a11y-widget {
+  position: fixed;
+  bottom: 20px;
+  left: 20px; /* Mantém na esquerda para não cobrir Toasts na direita */
+  z-index: 999999;
+}
+
+.a11y-btn-flutuante {
+  background: #00ffae;
+  color: #0b0c10;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 255, 174, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.a11y-btn-flutuante:hover {
+  transform: scale(1.08);
+}
+
+.a11y-menu {
+  position: absolute;
+  bottom: 55px;
+  left: 0;
+  background: #11141e;
+  border: 1px solid #202736;
+  border-radius: 6px;
+  width: 220px;
+  padding: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a11y-menu.aberto {
+  display: flex;
+}
+
+.a11y-header {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffae;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #202736;
+  padding-bottom: 6px;
+}
+
+.a11y-menu button {
+  background: #181d2a;
+  border: 1px solid #2d374d;
+  color: #c5c6c7;
+  padding: 10px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.2s;
+}
+
+.a11y-menu button:hover {
+  border-color: #00ffae;
+  color: #fff;
+  background: #1e2535;
+}
+
+/* ── CLASSES INTERNAS DE MODIFICAÇÃO (BODY) ───────────────── */
+
+/* 1. Tamanhos de Fonte */
+body.fonte-aumentar p, body.fonte-aumentar span, body.fonte-aumentar button, body.fonte-aumentar td, body.fonte-aumentar label {
+  font-size: 115% !important;
+}
+body.fonte-aumentar h1 { font-size: 130% !important; }
+body.fonte-aumentar h2 { font-size: 125% !important; }
+
+body.fonte-diminuir p, body.fonte-diminuir span, body.fonte-diminuir button, body.fonte-diminuir td, body.fonte-diminuir label {
+  font-size: 90% !important;
+}
+
+/* 2. Fonte para Dislexia (Aumenta o tracking/spacing e força uma tipografia limpa) */
+body.fonte-dislexia * {
+  font-family: Arial, sans-serif !important;
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.12em !important;
+  line-height: 1.7 !important;
+}
+
+/* 3. Alto Contraste (Garante fundos totalmente pretos e textos com máxima legibilidade) */
+body.alto-contraste {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+body.alto-contraste .card, 
+body.alto-contraste .card-build, 
+body.alto-contraste .modal-byp,
+body.alto-contraste .diff-box {
+  background: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+body.alto-contraste * {
+  color: #ffffff !important;
+}
+body.alto-contraste button, body.alto-contraste .btn-cta-final {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}

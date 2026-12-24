@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\guilh\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\isort\__main__.py", line 3, in <module>
+    main()
+    ~~~~^^
+  File "isort\main.py", line 1085, in main
+  File "isort\settings.py", line 331, in __init__
+isort.exceptions.InvalidSettingsPath: isort was told to use the settings_path: C:\Users\guilh\OneDrive\Documentos\build-your-pc-main\routers as the base directory or file that represents the starting point of config file discovery, but it does not exist.

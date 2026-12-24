@@ -1,0 +1,71 @@
+# Build Your PC — Project-wide .gitignore
+
+# ── Environment & Secrets ──────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.docker
+.env.prod
+
+# ── IDE & Editor ───────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# ── Build & Distribution ──────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual Environments ──────────────────────────────────────────
+venv/
+env/
+ENV/
+.venv
+
+# ── Node Modules (se houver frontend com Node) ────────────────────
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# ── Logs ───────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Database ───────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Testing ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Docker ─────────────────────────────────────────────────────────
+docker-compose.override.yml
+.dockerignore
+
+# ── OS Specific ────────────────────────────────────────────────────
+Thumbs.db
+.DS_Store
+*.swp
+
+# ── Temporary Files ────────────────────────────────────────────────
+*.tmp
+*.bak
+*~
+
+# ── OS-specific Terminal ───────────────────────────────────────────
+.bash_history
+.zsh_history

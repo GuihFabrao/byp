@@ -1,0 +1,46 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.14.7
+Run started:2026-11-25 01:24:33.970328+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'sua-chave-super-secreta-mudar-em-producao'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: .\config.py:110:21
+109	    # Em produção, JWT_SECRET não pode ser a chave padrão
+110	    if JWT_SECRET == "sua-chave-super-secreta-mudar-em-producao":
+111	        raise ValueError(
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'bearer'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: .\routers\auth.py:47:35
+46	    token = security.criar_token_acesso(str(usuario.id))
+47	    return {"access_token": token, "token_type": "bearer", "usuario": schemas.Usuario.model_validate(usuario)}
+48	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 243
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 2
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 2
+		High: 0
+Files skipped (0):

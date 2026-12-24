@@ -1,0 +1,6 @@
+************* Module routers\auth.py
+routers\auth.py:1:0: F0001: No module named routers\auth.py (fatal)
+************* Module security.py
+security.py:1:0: F0001: No module named security.py (fatal)
+************* Module config.py
+config.py:1:0: F0001: No module named config.py (fatal)

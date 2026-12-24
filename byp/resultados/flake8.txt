@@ -1,0 +1,5 @@
+config.py:0:1: E902 FileNotFoundError: [Errno 2] No such file or directory: 'config.py'
+routers\auth.py:0:1: E902 FileNotFoundError: [Errno 2] No such file or directory: 'routers\\auth.py'
+security.py:0:1: E902 FileNotFoundError: [Errno 2] No such file or directory: 'security.py'
+3     E902 FileNotFoundError: [Errno 2] No such file or directory: 'config.py'
+3
